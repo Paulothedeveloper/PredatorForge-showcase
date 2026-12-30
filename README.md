@@ -1,76 +1,92 @@
-<p align="center"><img src="assets/banner.png" alt="PredatorForge: controle térmico, ventoinhas e iluminação para notebooks Acer Predator." width="100%"></p>
+<div align="center">
 
-<p align="center"><img src="assets/banner-motion.gif" alt="Animação: uma caixa de seleção desenha as alças em volta de CONTROLE e um cursor azul aponta para ela." width="100%"></p>
+<img src="assets/icone.svg" alt="PredatorForge" width="96" />
 
 # PredatorForge
 
-**controle térmico, ventoinhas e iluminação para notebooks Acer Predator.** Substitui o software pesado de fábrica por um painel nativo e leve para Windows 11: perfis térmicos, curvas de ventoinha, iluminação de 4 zonas, sensores ao vivo e Overlay de FPS.
+**Controle térmico, ventoinhas, iluminação 4 zonas e Overlay de FPS para notebooks Acer Predator, sem peso em segundo plano**
 
-Este repositório é uma **vitrine aberta**: capturas reais da interface e a descrição dos recursos. Não tem código-fonte do app.
+[Conhecer](https://paulocodex.com/predatorforge) · [Baixar grátis](https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest) · [Ver todos os projetos](https://paulocodex.com/projetos) · [Contato](mailto:contato@paulocodex.com)
 
-- Baixar grátis (v2.8.0): <https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest>
-- Site: <https://paulocodex.com/predatorforge>
-- Página: <https://paulothedeveloper.github.io/PredatorForge-showcase/>
+<img src="assets/hero-banner.svg" alt="PredatorForge — Controle nativo para Acer Predator" width="880" />
 
-## Telas
+<br/><br/>
 
-Capturas reais do app. Algumas vêm da versão 2.6.0 e outras da 2.8.0 (o número aparece no canto da tela); a interface atual pode ter pequenas diferenças.
+<img src="assets/tela.png" alt="Painel principal do PredatorForge com perfis térmicos, temperatura de CPU e GPU, ventoinhas e gráfico ao vivo" width="880" />
 
-**Painel com temperaturas e histórico**
+</div>
 
-<img src="assets/capturas/01-painel.jpg" width="640" alt="Painel do PredatorForge com temperatura e carga de CPU e GPU, perfil ativo e gráfico de histórico">
+O PredatorForge substitui o software pesado de fábrica por um aplicativo nativo em Windows 11 que fala direto com o hardware Acer WMI. Troque o modo de desempenho pelo teclado ou pelo botão físico Predator, ajuste curvas de ventoinha com histerese, personalize as 4 zonas do teclado com prévia fiel e acompanhe FPS dentro dos jogos sem injeção de DLL.
 
-**Ventoinhas e curva com histerese**
+_Telas reais da versão atual (`v2.8.1`). Nenhum código-fonte ou dado pessoal é exposto nesta vitrine._
 
-<img src="assets/capturas/02-ventoinhas.jpg" width="640" alt="Tela de ventoinhas do PredatorForge com perfis térmicos e curva personalizável">
+| | |
+|---|---|
+| **O que é** | Centro de controle nativo e leve para notebooks Acer Predator no Windows 11. |
+| **O que faz** | Controla perfis térmicos, curvas de ventoinha, iluminação RGB de 4 zonas, sensores ao vivo, Auto-Hz da tela, CPU Boost e Overlay de FPS. |
+| **Para que serve** | Substituir a suíte pesada de fábrica por um painel rápido, sem serviços sobrando e com monitoramento seguro dentro dos jogos. |
+| **Situação** | Grátis · Download disponível em Releases |
 
-**Iluminação do teclado em 4 zonas**
+## Funções
 
-<img src="assets/capturas/03-iluminacao.jpg" width="640" alt="Tela de iluminação do PredatorForge com teclado ABNT2, cores e catálogo de efeitos">
+- **Perfis térmicos e botão físico:** alterne entre Silencioso, Equilibrado, Desempenho e Turbo pelo painel, por atalhos globais configuráveis ou direto pelo botão físico Predator/Modo do notebook.
+- **Ventoinhas com curva mista e histerese:** crie curvas personalizadas usando o maior sensor entre CPU e GPU, com histerese de 0 a 8 °C para evitar ruído intermitente.
+- **Iluminação 4 zonas 1:1:** 149 efeitos compatíveis com teclado de 4 zonas (incluindo animações exclusivas, modos reativos a áudio/teclas e automações por aplicativo), com prévia na tela idêntica aos LEDs físicos.
+- **Sensores estilo HWMonitor sem travar:** leitura completa de temperaturas, cargas, clocks, voltagens e ventoinhas com Mín/Máx, pausa e exportação CSV.
+- **Overlay Gamer de FPS seguro para anti-cheat:** mede FPS, 1% Low, frametime com gráfico ao vivo, CPU, GPU, RAM, ventoinhas e Ping via ETW do Windows (zero injeção de DLL), com 4 cantos em 1 clique, Click-Through e gravação de benchmark em CSV.
+- **Auto-Hz da tela e CPU Boost:** reduz automaticamente a taxa da tela na bateria (ex.: 165 Hz para 60 Hz) e controla o modo de Turbo Boost pelo plano de energia nativo do Windows.
+- **6 idiomas e abertura direta:** português (BR), inglês, espanhol, francês, alemão e chinês simplificado, com tutorial guiado na primeira abertura.
 
-**Sensores ao vivo com mín e máx**
+## Telas reais do aplicativo
 
-<img src="assets/capturas/04-sensores.jpg" width="640" alt="Tela de sensores do PredatorForge com CPU e GPU, valores atuais, mínimo e máximo">
+<div align="center">
 
-**Ajustes e Overlay de FPS**
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/iluminacao.png" alt="Tela de Iluminação 4 Zonas com teclado ABNT2 ao vivo e catálogo de 149 efeitos" width="100%"/><br/>
+      <sub><b>Iluminação 4 Zonas (1:1)</b> · Prévia ao vivo idêntica aos LEDs físicos</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/ventoinhas.png" alt="Tela de Ventoinhas com curva mista e histerese" width="100%"/><br/>
+      <sub><b>Ventoinhas & Curvas</b> · Sensor misto (CPU/GPU) + Histerese</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/sensores.png" alt="Tela de Sensores ao vivo estilo HWMonitor" width="100%"/><br/>
+      <sub><b>Sensores ao Vivo</b> · Árvore completa com Mín/Máx e CSV</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/ajustes.png" alt="Tela de Ajustes com Overlay Gamer, atalhos globais, botão físico, Auto-Hz e CPU Boost" width="100%"/><br/>
+      <sub><b>Ajustes, Overlay & Atalhos</b> · Customização total e botão físico Predator</sub>
+    </td>
+  </tr>
+</table>
 
-<img src="assets/capturas/05-ajustes-overlay.jpg" width="640" alt="Tela de ajustes do PredatorForge com Overlay Gamer de FPS e atalhos globais">
+</div>
 
-## Grátis
+## Instalação e Dependências
 
-O PredatorForge é **gratuito** e sem cadastro.
+1. Instale a dependência oficial da Microsoft: **[.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)** (caso ainda não tenha no Windows).
+2. Baixe o instalador oficial **`PredatorForge-Setup-v2.8.1.exe`** (ou o pacote portátil **`PredatorForge-v2.8.1-win-x64.zip`**) na aba **[Releases](https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest)**.
+3. Execute **`PredatorForge-Setup-v2.8.1.exe`**: o assistente instala automaticamente, configura o atalho sem UAC no Menu Iniciar/Área de Trabalho e abre o aplicativo.
 
-1. Instale o [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
-2. Baixe `PredatorForge-v2.8.0-win-x64.zip` na aba [Releases](https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest) e confira o `SHA256SUMS.txt`.
-3. Extraia e abra `PredatorForge.exe`.
+**Requisitos:** Windows 11 de 64 bits. Controle térmico e de teclado projetados para notebooks Acer Predator com interface Acer WMI (em outros PCs Windows, funciona em modo Monitor com Sensores, Bateria e Overlay de FPS).
 
-Requisito: Windows 11, 64 bits. O controle térmico e de teclado é pensado para notebooks Acer Predator com Acer WMI; em outros PCs funciona em modo monitor.
+## Dúvidas
 
-## Recursos
+**O Overlay de FPS pode causar banimento em jogos competitivos?**  
+Não. O PredatorForge não injeta DLL nem modifica arquivos do jogo. Ele lê a telemetria oficial de quadros do Windows (`Microsoft-Windows-DXGI` ETW) e desenha uma janela independente sobreposta.
 
-- **Perfis térmicos:** Alterne entre Silencioso, Equilibrado, Performance, Turbo e Eco pelo painel, por atalhos globais ou pelo botão físico.
-- **Ventoinhas com histerese:** Curva usando o maior sensor entre CPU e GPU, com histerese ajustável para evitar ruído intermitente.
-- **Iluminação 4 zonas:** Mais de 140 efeitos para teclado de 4 zonas, com prévia na tela e automações por aplicativo.
-- **Sensores ao vivo:** Temperaturas, cargas, clocks e potência com mínimo e máximo, pausa e exportação em CSV.
-- **Overlay de FPS:** FPS, 1% Low e frametime via ETW do Windows, sem injeção de DLL, com posição em 4 cantos e click-through.
-- **Auto-Hz e CPU Boost:** Reduz a taxa da tela na bateria e controla o Turbo Boost pelo plano de energia do Windows.
+**Preciso ficar aceitando permissão de administrador toda vez que abro?**  
+Não. O instalador configura uma tarefa oficial do Windows para abrir o aplicativo já elevado pelo Menu Iniciar e na inicialização do sistema.
 
-## Privacidade
+**Tem alguma ligação oficial com a Acer?**  
+Não. É um projeto independente feito pela Paulocodex. Acer e Predator são marcas de seus respectivos donos.
 
-Roda localmente, sem conta e sem anúncios. O Overlay de FPS lê a telemetria de quadros do Windows (ETW), sem injetar DLL. Projeto independente, sem ligação oficial com a Acer.
+## Contato
 
-## Sobre as imagens
+contato@paulocodex.com
 
-- Capturas reais do app, com versões 2.6.0 e 2.8.0 visíveis no canto da tela.
-- O modelo de notebook mostrado é o de teste.
-- Identidade visual da vitrine: PauloCodex. A fonte Alça e o logo pertencem ao kit da marca PauloCodex (uso só nesta vitrine); a fonte Onest é OFL (`docs/fonts/OFL.txt`).
-
----
-
-## English
-
-**PredatorForge** is a lightweight, free Windows 11 app for Acer Predator laptops: thermal profiles, fan curves with hysteresis, 4-zone keyboard lighting, live sensors and an FPS overlay (ETW, no DLL injection). Version 2.8.0, requires the .NET 8 Desktop Runtime. Independent project, not affiliated with Acer.
-
-- Free. Closed-source: this public repo is only the showcase and the Releases tab.
-- Page: <https://paulothedeveloper.github.io/PredatorForge-showcase/>
-- Contact: contato@paulocodex.com
+Esta é a página de apresentação. O código do produto é fechado. Veja os outros projetos em [paulocodex.com/projetos](https://paulocodex.com/projetos).
