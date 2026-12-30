@@ -1,0 +1,6 @@
+*.zip
+*.exe
+*.pdb
+.env*
+*.log
+*.tmp

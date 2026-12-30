@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PredatorForge: controle térmico, ventoinhas e iluminação para notebooks Acer Predator</title>
+<meta name="description" content="PredatorForge v2.8.0: app leve e gratuito para Windows 11 com perfis térmicos, curvas de ventoinha, iluminação de 4 zonas, sensores e Overlay de FPS para notebooks Acer Predator.">
+<meta property="og:title" content="PredatorForge: controle térmico, ventoinhas e iluminação para notebooks Acer Predator">
+<meta property="og:description" content="PredatorForge v2.8.0: app leve e gratuito para Windows 11 com perfis térmicos, curvas de ventoinha, iluminação de 4 zonas, sensores e Overlay de FPS para notebooks Acer Predator.">
+<meta property="og:image" content="img/social-preview.png">
+<meta name="theme-color" content="#E4FF30">
+<link rel="icon" href="img/favicon.svg">
+<style>
+@font-face{font-family:"Alca";src:url("fonts/Alca-variavel.ttf") format("truetype");font-weight:400;font-stretch:50% 200%;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/Onest.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--amarelo:#E4FF30;--azul:#5B23FF;--escuro:#362F4F;--branco:#FFFFFF;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:400;font-size:18px;line-height:1.55;color:var(--escuro);background:var(--amarelo);-webkit-text-size-adjust:100%}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.alca{font-family:"Alca",Impact,sans-serif;font-weight:400;font-stretch:150%;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;overflow-wrap:anywhere}
+h1.alca{font-size:clamp(28px,4.3vw,60px)}
+h2.alca{font-size:clamp(22px,3.4vw,44px);margin-bottom:.6em}
+h3{font-weight:800;font-size:1.15rem;margin-bottom:.3em}
+.sel{position:relative;display:inline-block;padding:.04em .2em;margin:0 .1em;border:4px solid var(--escuro)}
+.sel i{position:absolute;width:14px;height:14px;background:var(--escuro)}
+.sel i:nth-child(1){left:-9px;top:-9px}.sel i:nth-child(2){right:-9px;top:-9px}
+.sel i:nth-child(3){left:-9px;bottom:-9px}.sel i:nth-child(4){right:-9px;bottom:-9px}
+.on-dark .sel{border-color:var(--amarelo)}.on-dark .sel i{background:var(--amarelo)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(48px,8vw,104px) 0;position:relative;overflow:hidden}
+.bg-amarelo{background:var(--amarelo)}.bg-branco{background:var(--branco)}.bg-escuro{background:var(--escuro);color:var(--branco)}
+header{background:var(--amarelo);position:sticky;top:0;z-index:20;border-bottom:4px solid var(--escuro)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:76px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand img{width:150px;height:auto}
+nav{display:flex;gap:18px;margin-left:auto;font-weight:700;font-size:.95rem;flex-wrap:wrap}
+nav a{text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--azul)}
+.btn{display:inline-block;background:var(--azul);color:var(--branco);font-weight:800;text-decoration:none;padding:16px 28px;border:4px solid var(--azul);font-size:1.05rem;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--escuro)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:4px solid var(--azul);outline-offset:3px}
+.btn.sm{padding:10px 18px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--escuro);border-color:var(--escuro)}
+.badge{display:inline-block;font-weight:800;font-size:.8rem;background:var(--escuro);color:var(--branco);padding:2px 8px;vertical-align:middle;margin-left:6px;letter-spacing:.04em}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hero p.lead{font-size:clamp(18px,2vw,22px);margin:22px 0 28px;font-weight:600;max-width:34em}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.cta-note{font-size:.9rem;font-weight:600;margin-top:14px}
+.hero-shot{position:relative;justify-self:center;width:100%}
+.hero-shot .cursor{position:absolute;width:64px;left:-36px;top:58%}
+.mancha{position:absolute;right:-60px;top:0;height:100%;width:auto;pointer-events:none;z-index:0}
+.hero .wrap>*{position:relative;z-index:1}
+.win{background:var(--escuro);padding:8px;border-radius:18px}
+.win img{border-radius:11px;width:100%;height:auto;background:var(--escuro)}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.cols p+p{margin-top:1em}
+.fact{border:4px solid var(--escuro);padding:24px;background:var(--branco)}
+.fact ul{padding-left:1.1em}
+.gallery{display:flex;gap:22px;overflow-x:auto;padding:14px 4px 28px;scroll-snap-type:x mandatory}
+.gallery figure{flex:0 0 clamp(280px,44vw,520px);scroll-snap-align:start}
+.gallery button{all:unset;cursor:zoom-in;display:block;width:100%}
+.gallery button:focus-visible{outline:4px solid var(--azul);outline-offset:4px}
+.gallery figcaption{margin-top:12px;font-weight:600;font-size:.92rem;color:var(--escuro)}
+.note{font-size:.92rem;font-weight:600;margin-top:6px}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:28px}
+.plan{padding:28px;border:4px solid var(--escuro)}
+.plan.free{background:var(--branco);color:var(--escuro)}
+.plan.pro{background:var(--escuro);color:var(--branco)}
+.plan h3{font-family:"Alca",Impact,sans-serif;font-stretch:150%;text-transform:uppercase;font-weight:400;font-size:1.7rem;margin-bottom:.4em}
+.plan ul{padding-left:1.1em}.plan li{margin:.3em 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.card{border:4px solid var(--escuro);padding:22px;background:var(--branco)}
+.card.alt{background:var(--escuro);color:var(--branco)}
+.card p{font-size:.98rem}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chip{border:4px solid var(--escuro);padding:6px 16px;font-weight:800;background:var(--branco)}
+.on-dark .chip{border-color:var(--amarelo);background:transparent;color:var(--branco)}
+.priv li{margin:.5em 0}
+.priv ul{list-style:none;padding:0}
+.priv li::before{content:"";display:inline-block;width:12px;height:12px;background:var(--amarelo);margin-right:12px}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-weight:700}
+footer{background:var(--escuro);color:var(--branco);padding:36px 0 44px;font-size:.92rem}
+footer .wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+footer img{width:150px}
+footer p{max-width:46em}
+dialog{border:0;background:transparent;padding:0;max-width:min(94vw,1280px);max-height:92vh}
+dialog::backdrop{background:var(--escuro)}
+dialog img{max-height:86vh;width:auto;max-width:100%;margin:0 auto;border:10px solid var(--escuro);border-radius:18px;background:var(--escuro)}
+dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color:var(--escuro);border:4px solid var(--escuro);font:800 1rem "Onest",system-ui;padding:8px 14px;cursor:pointer}
+@media (max-width:900px){
+ .hero .wrap,.cols,.plans{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .mancha{height:30%;top:auto;bottom:0;right:-30px}
+ nav{display:none}
+ header .wrap{justify-content:space-between}
+ .hero-shot .cursor{left:-10px}
+}
+@media (max-width:560px){
+ body{font-size:17px}
+ .grid{grid-template-columns:1fr}
+ .brand img{width:130px}
+ .mancha{height:22%;right:-40px}
+ .btn{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#topo" aria-label="PauloCodex"><img src="img/paulocodex-horizontal-escuro.svg" alt="paulocodex" width="150" height="50"></a>
+  <nav aria-label="Seções">
+   <a href="#galeria">Telas</a><a href="#recursos">Recursos</a><a href="#gratis">Grátis</a><a href="#privacidade">Privacidade</a>
+  </nav>
+  <a class="btn sm" href="https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest">Baixar grátis (v2.8.0)</a>
+ </div>
+</header>
+
+<main id="topo">
+<section class="bg-amarelo hero">
+ <img class="mancha" src="img/mancha.svg" alt="">
+ <div class="wrap">
+  <div>
+   <h1 class="alca">Seu Predator<br>sob <span class="sel">controle<i></i><i></i><i></i><i></i></span></h1>
+   <p class="lead">PredatorForge troca o software pesado de fábrica por um painel nativo e leve: perfis térmicos, curvas de ventoinha, iluminação de 4 zonas, sensores ao vivo e Overlay de FPS.</p>
+   <div class="cta-row">
+    <a class="btn" href="https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest">Baixar grátis (v2.8.0)</a>
+    <a class="btn ghost" href="#galeria">Ver as telas</a>
+   </div>
+   <p class="cta-note">Grátis, sem cadastro. Windows 11 (64 bits). Requer o .NET 8 Desktop Runtime.</p>
+  </div>
+  <div class="hero-shot">
+   <div class="win"><img src="img/capturas/01-painel.jpg" alt="Painel do PredatorForge com temperatura e carga de CPU e GPU, perfil ativo e gráfico de histórico" width="1280" height="820"></div>
+   <img class="cursor" src="img/cursor-azul.svg" alt="" width="64" height="64">
+  </div>
+ </div>
+</section>
+
+<section class="bg-branco" id="o-que-e">
+ <div class="wrap">
+  <h2 class="alca">O que é o <span class="sel">PredatorForge<i></i><i></i><i></i><i></i></span></h2>
+  <div class="cols">
+   <div>
+    <p>O PredatorForge é um aplicativo nativo para Windows 11 que conversa com o hardware dos notebooks Acer Predator pela interface Acer WMI. Troque o modo de desempenho pelo painel, por atalhos ou pelo botão físico, ajuste a curva das ventoinhas e acompanhe os sensores.</p><p>Em outros PCs Windows, ele funciona em modo monitor, com sensores, bateria e Overlay de FPS.</p>
+   </div>
+   <div class="fact">
+    <h3>Em uma linha</h3>
+    <ul>
+     <li>Windows 11, 64 bits</li>
+     <li>Versão atual: 2.8.0, grátis e sem cadastro</li>
+     <li>Requer o Microsoft .NET 8 Desktop Runtime (x64)</li>
+     <li>Projeto independente, sem ligação oficial com a Acer</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="bg-amarelo" id="galeria">
+ <div class="wrap">
+  <h2 class="alca">A interface <span class="sel">real<i></i><i></i><i></i><i></i></span></h2>
+  <p>Capturas reais do PredatorForge. Toque numa tela para ampliar.</p>
+  <div class="gallery" role="list">
+   <figure role="listitem"><button type="button" data-src="img/capturas/01-painel.jpg" data-alt="Painel com temperaturas e histórico"><div class="win"><img loading="lazy" src="img/capturas/01-painel.jpg" alt="Painel do PredatorForge com temperatura e carga de CPU e GPU, perfil ativo e gráfico de histórico" width="1280" height="820"></div></button><figcaption>Painel com temperaturas e histórico</figcaption></figure>
+   <figure role="listitem"><button type="button" data-src="img/capturas/02-ventoinhas.jpg" data-alt="Ventoinhas e curva com histerese"><div class="win"><img loading="lazy" src="img/capturas/02-ventoinhas.jpg" alt="Tela de ventoinhas do PredatorForge com perfis térmicos e curva personalizável" width="1280" height="820"></div></button><figcaption>Ventoinhas e curva com histerese</figcaption></figure>
+   <figure role="listitem"><button type="button" data-src="img/capturas/03-iluminacao.jpg" data-alt="Iluminação do teclado em 4 zonas"><div class="win"><img loading="lazy" src="img/capturas/03-iluminacao.jpg" alt="Tela de iluminação do PredatorForge com teclado ABNT2, cores e catálogo de efeitos" width="1280" height="820"></div></button><figcaption>Iluminação do teclado em 4 zonas</figcaption></figure>
+   <figure role="listitem"><button type="button" data-src="img/capturas/04-sensores.jpg" data-alt="Sensores ao vivo com mín e máx"><div class="win"><img loading="lazy" src="img/capturas/04-sensores.jpg" alt="Tela de sensores do PredatorForge com CPU e GPU, valores atuais, mínimo e máximo" width="1280" height="820"></div></button><figcaption>Sensores ao vivo com mín e máx</figcaption></figure>
+   <figure role="listitem"><button type="button" data-src="img/capturas/05-ajustes-overlay.jpg" data-alt="Ajustes e Overlay de FPS"><div class="win"><img loading="lazy" src="img/capturas/05-ajustes-overlay.jpg" alt="Tela de ajustes do PredatorForge com Overlay Gamer de FPS e atalhos globais" width="1280" height="820"></div></button><figcaption>Ajustes e Overlay de FPS</figcaption></figure>
+  </div>
+  <p class="note">Capturas feitas numa versão anterior do app (2.6.0 e 2.8.0, como aparece no canto da tela); a interface atual pode ter pequenas diferenças. O modelo do notebook que aparece é o de teste.</p>
+ </div>
+</section>
+
+<section class="bg-branco" id="recursos">
+ <div class="wrap">
+  <h2 class="alca">Recursos para o <span class="sel">notebook<i></i><i></i><i></i><i></i></span></h2>
+  <div class="grid">
+   <div class="card"><h3>Perfis térmicos</h3><p>Alterne entre Silencioso, Equilibrado, Performance, Turbo e Eco pelo painel, por atalhos globais ou pelo botão físico.</p></div>
+   <div class="card"><h3>Ventoinhas com histerese</h3><p>Curva usando o maior sensor entre CPU e GPU, com histerese ajustável para evitar ruído intermitente.</p></div>
+   <div class="card"><h3>Iluminação 4 zonas</h3><p>Mais de 140 efeitos para teclado de 4 zonas, com prévia na tela e automações por aplicativo.</p></div>
+   <div class="card alt"><h3>Sensores ao vivo</h3><p>Temperaturas, cargas, clocks e potência com mínimo e máximo, pausa e exportação em CSV.</p></div>
+   <div class="card"><h3>Overlay de FPS</h3><p>FPS, 1% Low e frametime via ETW do Windows, sem injeção de DLL, com posição em 4 cantos e click-through.</p></div>
+   <div class="card"><h3>Auto-Hz e CPU Boost</h3><p>Reduz a taxa da tela na bateria e controla o Turbo Boost pelo plano de energia do Windows.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="bg-amarelo" id="gratis">
+ <div class="wrap">
+  <h2 class="alca">100% <span class="sel">grátis<i></i><i></i><i></i><i></i></span></h2>
+  <p>O PredatorForge é gratuito e sem cadastro.</p>
+  <div class="plans">
+   <div class="plan free">
+    <h3>O que você leva</h3>
+    <ul>
+     <li>Painel, ventoinhas, iluminação e sensores</li>
+     <li>Overlay de FPS com gravação de benchmark em CSV</li>
+     <li>6 idiomas</li>
+     <li>Sem conta e sem anúncios</li>
+    </ul>
+   </div>
+   <div class="plan pro">
+    <h3>Como instalar</h3>
+    <p>Instale o <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" style="color:var(--amarelo)">.NET 8 Desktop Runtime (x64)</a>, baixe <strong>PredatorForge-v2.8.0-win-x64.zip</strong> na <a href="https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest" style="color:var(--amarelo)">aba Releases</a>, confira o <strong>SHA256SUMS.txt</strong>, extraia e abra <strong>PredatorForge.exe</strong>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="bg-escuro on-dark priv" id="privacidade">
+ <div class="wrap">
+  <h2 class="alca">O notebook é <span class="sel">seu<i></i><i></i><i></i><i></i></span></h2>
+  <div class="cols">
+   <ul>
+    <li>Roda localmente no seu PC</li>
+    <li>Sem conta e sem anúncios</li>
+    <li>O Overlay de FPS não injeta DLL e não mexe nos arquivos do jogo</li>
+    <li>Código do produto fechado</li>
+   </ul>
+   <div>
+    <p>O PredatorForge lê a telemetria de quadros do Windows e desenha uma janela separada sobre o jogo. Não tem ligação oficial com a Acer; Acer e Predator são marcas de seus donos.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="bg-amarelo final">
+ <img class="mancha" src="img/mancha.svg" alt="" style="opacity:1">
+ <div class="wrap" style="position:relative;z-index:1">
+  <h2 class="alca">Seu Predator <span class="sel">leve<i></i><i></i><i></i><i></i></span></h2>
+  <div class="cta-row"><a class="btn" href="https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest">Baixar grátis (v2.8.0)</a></div>
+  <div class="links">
+   <a href="https://github.com/Paulothedeveloper/PredatorForge-showcase">Repositório da vitrine</a>
+   <a href="mailto:contato@paulocodex.com">contato@paulocodex.com</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <img src="img/paulocodex-horizontal-branco.svg" alt="paulocodex" width="150" height="50">
+  <p>Vitrine aberta do PredatorForge: só capturas e informações, sem código-fonte. Projeto independente. Acer e Predator são marcas de seus respectivos donos.</p>
+ </div>
+</footer>
+
+<dialog id="zoom" aria-label="Tela ampliada"><button type="button" id="fechar">Fechar</button><img alt="" id="zoomimg"></dialog>
+<script>
+(function(){
+ var d=document.getElementById('zoom'),i=document.getElementById('zoomimg');
+ if(!d.showModal){return}
+ document.querySelectorAll('.gallery button').forEach(function(b){
+  b.addEventListener('click',function(){i.src=b.dataset.src;i.alt=b.dataset.alt;d.showModal()})
+ });
+ document.getElementById('fechar').addEventListener('click',function(){d.close()});
+ d.addEventListener('click',function(e){if(e.target===d||e.target===i){d.close()}});
+})();
+</script>
+</body>
+</html>
