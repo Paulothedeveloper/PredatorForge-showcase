@@ -10,6 +10,7 @@
 <meta property="og:image" content="img/social-preview.png">
 <meta name="theme-color" content="#E4FF30">
 <link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="motion.css">
 <style>
 @font-face{font-family:"Alca";src:url("fonts/Alca-variavel.ttf") format("truetype");font-weight:400;font-stretch:50% 200%;font-display:swap}
 @font-face{font-family:"Onest";src:url("fonts/Onest.ttf") format("truetype");font-weight:100 900;font-display:swap}
@@ -23,11 +24,7 @@ a{color:inherit}
 h1.alca{font-size:clamp(28px,4.3vw,60px)}
 h2.alca{font-size:clamp(22px,3.4vw,44px);margin-bottom:.6em}
 h3{font-weight:800;font-size:1.15rem;margin-bottom:.3em}
-.sel{position:relative;display:inline-block;padding:.04em .2em;margin:0 .1em;border:4px solid var(--escuro)}
-.sel i{position:absolute;width:14px;height:14px;background:var(--escuro)}
-.sel i:nth-child(1){left:-9px;top:-9px}.sel i:nth-child(2){right:-9px;top:-9px}
-.sel i:nth-child(3){left:-9px;bottom:-9px}.sel i:nth-child(4){right:-9px;bottom:-9px}
-.on-dark .sel{border-color:var(--amarelo)}.on-dark .sel i{background:var(--amarelo)}
+.on-dark [data-selecao]{--c:var(--amarelo)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
 section{padding:clamp(48px,8vw,104px) 0;position:relative;overflow:hidden}
 .bg-amarelo{background:var(--amarelo)}.bg-branco{background:var(--branco)}.bg-escuro{background:var(--escuro);color:var(--branco)}
@@ -79,6 +76,7 @@ nav a:hover,nav a:focus-visible{border-bottom-color:var(--azul)}
 .priv li{margin:.5em 0}
 .priv ul{list-style:none;padding:0}
 .priv li::before{content:"";display:inline-block;width:12px;height:12px;background:var(--amarelo);margin-right:12px}
+.letreiro{font-size:clamp(28px,6vw,64px);margin-top:36px}
 .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-weight:700}
 footer{background:var(--escuro);color:var(--branco);padding:36px 0 44px;font-size:.92rem}
 footer .wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
@@ -103,6 +101,7 @@ dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color
  .mancha{height:22%;right:-40px}
  .btn{width:100%;text-align:center}
 }
+@media(hover:hover) and (pointer:fine){.mo .hero-shot .cursor{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -122,7 +121,7 @@ dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color
  <img class="mancha" src="img/mancha.svg" alt="">
  <div class="wrap">
   <div>
-   <h1 class="alca">Seu Predator<br>sob <span class="sel">controle<i></i><i></i><i></i><i></i></span></h1>
+   <h1 class="alca">Seu Predator<br>sob <span data-selecao>controle</span></h1>
    <p class="lead">PredatorForge troca o software pesado de fábrica por um painel nativo e leve: perfis térmicos, curvas de ventoinha, iluminação de 4 zonas, sensores ao vivo e Overlay de FPS.</p>
    <div class="cta-row">
     <a class="btn" href="https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest">Baixar grátis (v2.8.0)</a>
@@ -131,7 +130,7 @@ dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color
    <p class="cta-note">Grátis, sem cadastro. Windows 11 (64 bits). Requer o .NET 8 Desktop Runtime.</p>
   </div>
   <div class="hero-shot">
-   <div class="win"><img src="img/capturas/01-painel.jpg" alt="Painel do PredatorForge com temperatura e carga de CPU e GPU, perfil ativo e gráfico de histórico" width="1280" height="820"></div>
+   <div class="win" data-cursor="você"><img src="img/capturas/01-painel.jpg" alt="Painel do PredatorForge com temperatura e carga de CPU e GPU, perfil ativo e gráfico de histórico" width="1280" height="820"></div>
    <img class="cursor" src="img/cursor-azul.svg" alt="" width="64" height="64">
   </div>
  </div>
@@ -139,12 +138,12 @@ dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color
 
 <section class="bg-branco" id="o-que-e">
  <div class="wrap">
-  <h2 class="alca">O que é o <span class="sel">PredatorForge<i></i><i></i><i></i><i></i></span></h2>
+  <h2 class="alca">O que é o <span data-selecao>PredatorForge</span></h2>
   <div class="cols">
    <div>
     <p>O PredatorForge é um aplicativo nativo para Windows 11 que conversa com o hardware dos notebooks Acer Predator pela interface Acer WMI. Troque o modo de desempenho pelo painel, por atalhos ou pelo botão físico, ajuste a curva das ventoinhas e acompanhe os sensores.</p><p>Em outros PCs Windows, ele funciona em modo monitor, com sensores, bateria e Overlay de FPS.</p>
    </div>
-   <div class="fact">
+   <div class="fact" data-reveal>
     <h3>Em uma linha</h3>
     <ul>
      <li>Windows 11, 64 bits</li>
@@ -159,14 +158,14 @@ dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color
 
 <section class="bg-amarelo" id="galeria">
  <div class="wrap">
-  <h2 class="alca">A interface <span class="sel">real<i></i><i></i><i></i><i></i></span></h2>
+  <h2 class="alca">A interface <span data-selecao>real</span></h2>
   <p>Capturas reais do PredatorForge. Toque numa tela para ampliar.</p>
   <div class="gallery" role="list">
-   <figure role="listitem"><button type="button" data-src="img/capturas/01-painel.jpg" data-alt="Painel com temperaturas e histórico"><div class="win"><img loading="lazy" src="img/capturas/01-painel.jpg" alt="Painel do PredatorForge com temperatura e carga de CPU e GPU, perfil ativo e gráfico de histórico" width="1280" height="820"></div></button><figcaption>Painel com temperaturas e histórico</figcaption></figure>
-   <figure role="listitem"><button type="button" data-src="img/capturas/02-ventoinhas.jpg" data-alt="Ventoinhas e curva com histerese"><div class="win"><img loading="lazy" src="img/capturas/02-ventoinhas.jpg" alt="Tela de ventoinhas do PredatorForge com perfis térmicos e curva personalizável" width="1280" height="820"></div></button><figcaption>Ventoinhas e curva com histerese</figcaption></figure>
-   <figure role="listitem"><button type="button" data-src="img/capturas/03-iluminacao.jpg" data-alt="Iluminação do teclado em 4 zonas"><div class="win"><img loading="lazy" src="img/capturas/03-iluminacao.jpg" alt="Tela de iluminação do PredatorForge com teclado ABNT2, cores e catálogo de efeitos" width="1280" height="820"></div></button><figcaption>Iluminação do teclado em 4 zonas</figcaption></figure>
-   <figure role="listitem"><button type="button" data-src="img/capturas/04-sensores.jpg" data-alt="Sensores ao vivo com mín e máx"><div class="win"><img loading="lazy" src="img/capturas/04-sensores.jpg" alt="Tela de sensores do PredatorForge com CPU e GPU, valores atuais, mínimo e máximo" width="1280" height="820"></div></button><figcaption>Sensores ao vivo com mín e máx</figcaption></figure>
-   <figure role="listitem"><button type="button" data-src="img/capturas/05-ajustes-overlay.jpg" data-alt="Ajustes e Overlay de FPS"><div class="win"><img loading="lazy" src="img/capturas/05-ajustes-overlay.jpg" alt="Tela de ajustes do PredatorForge com Overlay Gamer de FPS e atalhos globais" width="1280" height="820"></div></button><figcaption>Ajustes e Overlay de FPS</figcaption></figure>
+   <figure role="listitem" data-reveal><button type="button" data-src="img/capturas/01-painel.jpg" data-alt="Painel com temperaturas e histórico"><div class="win"><img loading="lazy" src="img/capturas/01-painel.jpg" alt="Painel do PredatorForge com temperatura e carga de CPU e GPU, perfil ativo e gráfico de histórico" width="1280" height="820"></div></button><figcaption>Painel com temperaturas e histórico</figcaption></figure>
+   <figure role="listitem" data-reveal><button type="button" data-src="img/capturas/02-ventoinhas.jpg" data-alt="Ventoinhas e curva com histerese"><div class="win"><img loading="lazy" src="img/capturas/02-ventoinhas.jpg" alt="Tela de ventoinhas do PredatorForge com perfis térmicos e curva personalizável" width="1280" height="820"></div></button><figcaption>Ventoinhas e curva com histerese</figcaption></figure>
+   <figure role="listitem" data-reveal><button type="button" data-src="img/capturas/03-iluminacao.jpg" data-alt="Iluminação do teclado em 4 zonas"><div class="win"><img loading="lazy" src="img/capturas/03-iluminacao.jpg" alt="Tela de iluminação do PredatorForge com teclado ABNT2, cores e catálogo de efeitos" width="1280" height="820"></div></button><figcaption>Iluminação do teclado em 4 zonas</figcaption></figure>
+   <figure role="listitem" data-reveal><button type="button" data-src="img/capturas/04-sensores.jpg" data-alt="Sensores ao vivo com mín e máx"><div class="win"><img loading="lazy" src="img/capturas/04-sensores.jpg" alt="Tela de sensores do PredatorForge com CPU e GPU, valores atuais, mínimo e máximo" width="1280" height="820"></div></button><figcaption>Sensores ao vivo com mín e máx</figcaption></figure>
+   <figure role="listitem" data-reveal><button type="button" data-src="img/capturas/05-ajustes-overlay.jpg" data-alt="Ajustes e Overlay de FPS"><div class="win"><img loading="lazy" src="img/capturas/05-ajustes-overlay.jpg" alt="Tela de ajustes do PredatorForge com Overlay Gamer de FPS e atalhos globais" width="1280" height="820"></div></button><figcaption>Ajustes e Overlay de FPS</figcaption></figure>
   </div>
   <p class="note">Capturas feitas numa versão anterior do app (2.6.0 e 2.8.0, como aparece no canto da tela); a interface atual pode ter pequenas diferenças. O modelo do notebook que aparece é o de teste.</p>
  </div>
@@ -174,33 +173,33 @@ dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color
 
 <section class="bg-branco" id="recursos">
  <div class="wrap">
-  <h2 class="alca">Recursos para o <span class="sel">notebook<i></i><i></i><i></i><i></i></span></h2>
+  <h2 class="alca">Recursos para o <span data-selecao>notebook</span></h2>
   <div class="grid">
-   <div class="card"><h3>Perfis térmicos</h3><p>Alterne entre Silencioso, Equilibrado, Performance, Turbo e Eco pelo painel, por atalhos globais ou pelo botão físico.</p></div>
-   <div class="card"><h3>Ventoinhas com histerese</h3><p>Curva usando o maior sensor entre CPU e GPU, com histerese ajustável para evitar ruído intermitente.</p></div>
-   <div class="card"><h3>Iluminação 4 zonas</h3><p>Mais de 140 efeitos para teclado de 4 zonas, com prévia na tela e automações por aplicativo.</p></div>
-   <div class="card alt"><h3>Sensores ao vivo</h3><p>Temperaturas, cargas, clocks e potência com mínimo e máximo, pausa e exportação em CSV.</p></div>
-   <div class="card"><h3>Overlay de FPS</h3><p>FPS, 1% Low e frametime via ETW do Windows, sem injeção de DLL, com posição em 4 cantos e click-through.</p></div>
-   <div class="card"><h3>Auto-Hz e CPU Boost</h3><p>Reduz a taxa da tela na bateria e controla o Turbo Boost pelo plano de energia do Windows.</p></div>
+   <div class="card" data-reveal><h3>Perfis térmicos</h3><p>Alterne entre Silencioso, Equilibrado, Performance, Turbo e Eco pelo painel, por atalhos globais ou pelo botão físico.</p></div>
+   <div class="card" data-reveal><h3>Ventoinhas com histerese</h3><p>Curva usando o maior sensor entre CPU e GPU, com histerese ajustável para evitar ruído intermitente.</p></div>
+   <div class="card" data-reveal><h3>Iluminação 4 zonas</h3><p>Mais de 140 efeitos para teclado de 4 zonas, com prévia na tela e automações por aplicativo.</p></div>
+   <div class="card alt" data-reveal><h3>Sensores ao vivo</h3><p>Temperaturas, cargas, clocks e potência com mínimo e máximo, pausa e exportação em CSV.</p></div>
+   <div class="card" data-reveal><h3>Overlay de FPS</h3><p>FPS, 1% Low e frametime via ETW do Windows, sem injeção de DLL, com posição em 4 cantos e click-through.</p></div>
+   <div class="card" data-reveal><h3>Auto-Hz e CPU Boost</h3><p>Reduz a taxa da tela na bateria e controla o Turbo Boost pelo plano de energia do Windows.</p></div>
   </div>
  </div>
 </section>
 
 <section class="bg-amarelo" id="gratis">
  <div class="wrap">
-  <h2 class="alca">100% <span class="sel">grátis<i></i><i></i><i></i><i></i></span></h2>
+  <h2 class="alca">100% <span data-selecao>grátis</span></h2>
   <p>O PredatorForge é gratuito e sem cadastro.</p>
   <div class="plans">
-   <div class="plan free">
+   <div class="plan free" data-reveal data-cursor="grátis">
     <h3>O que você leva</h3>
     <ul>
      <li>Painel, ventoinhas, iluminação e sensores</li>
      <li>Overlay de FPS com gravação de benchmark em CSV</li>
-     <li>6 idiomas</li>
+     <li><b data-contador="6">6</b> idiomas</li>
      <li>Sem conta e sem anúncios</li>
     </ul>
    </div>
-   <div class="plan pro">
+   <div class="plan pro" data-reveal="2" data-cursor="instalar">
     <h3>Como instalar</h3>
     <p>Instale o <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" style="color:var(--amarelo)">.NET 8 Desktop Runtime (x64)</a>, baixe <strong>PredatorForge-v2.8.0-win-x64.zip</strong> na <a href="https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest" style="color:var(--amarelo)">aba Releases</a>, confira o <strong>SHA256SUMS.txt</strong>, extraia e abra <strong>PredatorForge.exe</strong>.</p>
    </div>
@@ -210,7 +209,7 @@ dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color
 
 <section class="bg-escuro on-dark priv" id="privacidade">
  <div class="wrap">
-  <h2 class="alca">O notebook é <span class="sel">seu<i></i><i></i><i></i><i></i></span></h2>
+  <h2 class="alca">O notebook é <span data-selecao>seu</span></h2>
   <div class="cols">
    <ul>
     <li>Roda localmente no seu PC</li>
@@ -228,8 +227,9 @@ dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color
 <section class="bg-amarelo final">
  <img class="mancha" src="img/mancha.svg" alt="" style="opacity:1">
  <div class="wrap" style="position:relative;z-index:1">
-  <h2 class="alca">Seu Predator <span class="sel">leve<i></i><i></i><i></i><i></i></span></h2>
+  <h2 class="alca">Seu Predator <span data-selecao>leve</span></h2>
   <div class="cta-row"><a class="btn" href="https://github.com/Paulothedeveloper/PredatorForge-showcase/releases/latest">Baixar grátis (v2.8.0)</a></div>
+  <div class="alca letreiro" data-letreiro aria-label="Perfis térmicos, Ventoinhas, Iluminação, Sensores, Overlay de fps"><span>PERFIS TÉRMICOS · VENTOINHAS · ILUMINAÇÃO · SENSORES · OVERLAY DE FPS · </span><span aria-hidden="true">PERFIS TÉRMICOS · VENTOINHAS · ILUMINAÇÃO · SENSORES · OVERLAY DE FPS · </span></div>
   <div class="links">
    <a href="https://github.com/Paulothedeveloper/PredatorForge-showcase">Repositório da vitrine</a>
    <a href="mailto:contato@paulocodex.com">contato@paulocodex.com</a>
@@ -246,6 +246,7 @@ dialog button{position:fixed;top:14px;right:14px;background:var(--amarelo);color
 </footer>
 
 <dialog id="zoom" aria-label="Tela ampliada"><button type="button" id="fechar">Fechar</button><img alt="" id="zoomimg"></dialog>
+<script src="motion.js" defer></script>
 <script>
 (function(){
  var d=document.getElementById('zoom'),i=document.getElementById('zoomimg');

@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/banner.png" alt="PredatorForge: controle térmico, ventoinhas e iluminação para notebooks Acer Predator." width="100%"></p>
 
+<p align="center"><img src="assets/banner-motion.gif" alt="Animação: uma caixa de seleção desenha as alças em volta de CONTROLE e um cursor azul aponta para ela." width="100%"></p>
+
 # PredatorForge
 
 **controle térmico, ventoinhas e iluminação para notebooks Acer Predator.** Substitui o software pesado de fábrica por um painel nativo e leve para Windows 11: perfis térmicos, curvas de ventoinha, iluminação de 4 zonas, sensores ao vivo e Overlay de FPS.
